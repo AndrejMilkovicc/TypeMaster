@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Typing Speed Test</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            width: 90%;
+            max-width: 900px;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 2.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+        
+        h1 i {
+            color: #3498db;
+        }
+        
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 25px;
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .stat-box {
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #3498db;
+        }
+        
+        .stat-label {
+            color: #7f8c8d;
+            font-size: 0.9rem;
+        }
+        
+        .settings {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .setting-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background-color: #f1f8ff;
+            padding: 10px 15px;
+            border-radius: 8px;
+        }
+        
+        .setting-group label {
+            font-weight: 500;
+            color: #2c3e50;
+        }
+        
+        select {
+            padding: 8px 12px;
+            border-radius: 6px;
+            border: 1px solid #ced4da;
+            background-color: white;
+            font-size: 0.9rem;
+        }
+        
+        .quote-display {
+            background-color: #f1f8ff;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+            line-height: 1.6;
+            min-height: 150px;
+            text-align: left;
+            box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.1);
+            border: 2px solid #bee5eb;
+            transition: font-size 0.3s ease;
+        }
+        
+        .char {
+            transition: color 0.2s, background-color 0.2s;
+        }
+        
+        .current {
+            background-color: #ffc107;
+            padding: 2px 0;
+            border-radius: 3px;
+        }
+        
+        .correct {
+            color: #28a745;
+        }
+        
+        .incorrect {
+            color: #dc3545;
+            background-color: #ffe6e6;
+            text-decoration: underline;
+            animation: shake 0.2s ease-in-out;
+        }
+        
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-2px); }
+            75% { transform: translateX(2px); }
+        }
+        
+        .progress-container {
+            width: 100%;
+            background-color: #e9ecef;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            overflow: hidden;
+            height: 10px;
+        }
+        
+        .progress-bar {
+            height: 100%;
+            background-color: #3498db;
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+        
+        .input-area {
+            margin-bottom: 25px;
+            position: relative;
+        }
+        
+        #quote-input {
+            width: 100%;
+            padding: 15px;
+            font-size: 1.2rem;
+            border: 2px solid #3498db;
+            border-radius: 8px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+        
+        #quote-input:focus {
+            border-color: #2980b9;
+            box-shadow: 0 0 8px rgba(52, 152, 219, 0.5);
+        }
+        
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 12px 25px;
+            font-size: 1.1rem;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.2s, opacity 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .btn:hover:not(:disabled) {
+            background-color: #2980b9;
+            transform: translateY(-2px);
+        }
+        
+        .btn:active:not(:disabled) {
+            transform: translateY(0);
+        }
+        
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .btn-start {
+            background-color: #28a745;
+        }
+        
+        .btn-start:hover:not(:disabled) {
+            background-color: #218838;
+        }
+        
+        .btn-reset {
+            background-color: #e74c3c;
+        }
+        
+        .btn-reset:hover:not(:disabled) {
+            background-color: #c0392b;
+        }
+        
+        .leaderboard {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 25px;
+            text-align: left;
+        }
+        
+        .leaderboard h3 {
+            margin-bottom: 15px;
+            color: #2c3e50;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .leaderboard-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px;
+            border-bottom: 1px solid #dee2e6;
+        }
+        
+        .leaderboard-item:last-child {
+            border-bottom: none;
+        }
+        
+        .leaderboard-rank {
+            font-weight: bold;
+            color: #2c3e50;
+            width: 30px;
+        }
+        
+        .leaderboard-name {
+            flex-grow: 1;
+        }
+        
+        .leaderboard-score {
+            font-weight: bold;
+            color: #3498db;
+        }
+        
+        .test-complete {
+            text-align: center;
+            padding: 20px;
+            background-color: #d4edda;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .quote-counter {
+            text-align: right;
+            margin-bottom: 10px;
+            color: #6c757d;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            .stats {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .quote-display {
+                font-size: 1.2rem;
+                padding: 15px;
+            }
+            
+            .settings {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn-container {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .quote-display {
+                font-size: 1rem;
+            }
+            
+            .stat-value {
+                font-size: 1.5rem;
+            }
+            
+            .container {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1><i class="fas fa-keyboard"></i> Typing Speed Test</h1>
+        
+        <div class="settings">
+            <div class="setting-group">
+                <label for="test-duration"><i class="fas fa-clock"></i> Test Duration:</label>
+                <select id="test-duration">
+                    <option value="30">30 seconds</option>
+                    <option value="60" selected>60 seconds</option>
+                    <option value="120">120 seconds</option>
+                </select>
+            </div>
+            
+            <div class="setting-group">
+                <label for="quotes-count"><i class="fas fa-quote-right"></i> Quotes:</label>
+                <select id="quotes-count">
+                    <option value="1">Single quote</option>
+                    <option value="3" selected>3 quotes</option>
+                    <option value="5">5 quotes</option>
+                </select>
+            </div>
+        </div>
+        
+        <div class="stats">
+            <div class="stat-box">
+                <div class="stat-value" id="timer">60s</div>
+                <div class="stat-label">Time Remaining</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-value" id="wpm">0.0</div>
+                <div class="stat-label">Words Per Minute</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-value" id="accuracy">100%</div>
+                <div class="stat-label">Accuracy</div>
+            </div>
+        </div>
+        
+        <div class="progress-container">
+            <div class="progress-bar" id="progress-bar"></div>
+        </div>
+        
+        <div class="quote-counter" id="quote-counter">Quote 1 of 3</div>
+        
+        <div class="quote-display" id="quote-display">
+            Click Start Test to begin...
+        </div>
+        
+        <div class="input-area">
+            <input type="text" id="quote-input" placeholder="Click here and start typing the text above..." disabled>
+        </div>
+        
+        <div class="btn-container">
+            <button class="btn btn-start" id="start-test">
+                <i class="fas fa-play"></i> Start Test
+            </button>
+            <button class="btn btn-reset" id="reset-test" disabled>
+                <i class="fas fa-redo"></i> Reset Test
+            </button>
+        </div>
+        
+        <div id="results"></div>
+        
+        <div class="leaderboard">
+            <h3><i class="fas fa-trophy"></i> Leaderboard</h3>
+            <div id="leaderboard-content">
+                <!-- Leaderboard content will be generated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // DOM elements
+            const quoteDisplay = document.getElementById('quote-display');
+            const quoteInput = document.getElementById('quote-input');
+            const timerElement = document.getElementById('timer');
+            const wpmElement = document.getElementById('wpm');
+            const accuracyElement = document.getElementById('accuracy');
+            const startTestButton = document.getElementById('start-test');
+            const resetTestButton = document.getElementById('reset-test');
+            const testDurationSelect = document.getElementById('test-duration');
+            const quotesCountSelect = document.getElementById('quotes-count');
+            const resultsContainer = document.getElementById('results');
+            const progressBar = document.getElementById('progress-bar');
+            const leaderboardContent = document.getElementById('leaderboard-content');
+            const quoteCounter = document.getElementById('quote-counter');
+            
+            // Variables
+            let timer;
+            let timeLeft;
+            let timeElapsed = 0;
+            let wpm = 0;
+            let accuracy = 100;
+            let correctCharacters = 0;
+            let totalCharacters = 0;
+            let isTestActive = false;
+            let currentQuoteIndex = 0;
+            let quotes = [];
+            let currentQuotes = [];
+            let charSpans = [];
+            
+            // Sample quotes for typing test
+            const sampleQuotes = [
+                "The quick brown fox jumps over the lazy dog.",
+                "Programming is the art of telling another human being what one wants the computer to do.",
+                "The best way to predict the future is to invent it.",
+                "Life is what happens when you're busy making other plans.",
+                "Success is not final, failure is not fatal: it is the courage to continue that counts.",
+                "The only limit to our realization of tomorrow will be our doubts of today.",
+                "The greatest glory in living lies not in never falling, but in rising every time we fall.",
+                "The way to get started is to quit talking and begin doing.",
+                "If you set your goals ridiculously high and it's a failure, you will fail above everyone else's success.",
+                "You must be the change you wish to see in the world.",
+                "The future belongs to those who believe in the beauty of their dreams.",
+                "Spread love everywhere you go. Let no one ever come to you without leaving happier.",
+                "When you reach the end of your rope, tie a knot in it and hang on.",
+                "Always remember that you are absolutely unique. Just like everyone else.",
+                "Don't judge each day by the harvest you reap but by the seeds that you plant.",
+                "The only way to do great work is to love what you do.",
+                "If you look at what you have in life, you'll always have more.",
+                "Life is either a daring adventure or nothing at all.",
+                "Happiness is not by chance, but by choice.",
+                "The purpose of our lives is to be happy."
+            ];
+            
+            // Initialize the test
+            function initTest() {
+                // Reset variables
+                timeLeft = parseInt(testDurationSelect.value);
+                timeElapsed = 0;
+                wpm = 0;
+                accuracy = 100;
+                correctCharacters = 0;
+                totalCharacters = 0;
+                isTestActive = true;
+                currentQuoteIndex = 0;
+                
+                // Get quotes count
+                const quotesCount = parseInt(quotesCountSelect.value);
+                
+                // Select random quotes
+                currentQuotes = [];
+                const quotesCopy = [...sampleQuotes];
+                for (let i = 0; i < quotesCount; i++) {
+                    const randomIndex = Math.floor(Math.random() * quotesCopy.length);
+                    currentQuotes.push(quotesCopy[randomIndex]);
+                    quotesCopy.splice(randomIndex, 1);
+                }
+                
+                // Update quote counter
+                updateQuoteCounter();
+                
+                // Display the first quote
+                displayQuote(currentQuotes[currentQuoteIndex]);
+                
+                // Reset input field
+                quoteInput.value = '';
+                quoteInput.disabled = false;
+                quoteInput.focus();
+                
+                // Update buttons
+                startTestButton.disabled = true;
+                resetTestButton.disabled = false;
+                
+                // Reset progress bar
+                progressBar.style.width = '0%';
+                
+                // Clear results
+                resultsContainer.innerHTML = '';
+                
+                // Start timer
+                clearInterval(timer);
+                timer = setInterval(updateTimer, 1000);
+                
+                // Update stats
+                updateStats();
+            }
+            
+            // Display quote with character spans
+            function displayQuote(quote) {
+                quoteDisplay.innerHTML = quote.split('').map(char => 
+                    `<span class="char">${char}</span>`
+                ).join('');
+                
+                // Store char spans for later use
+                charSpans = Array.from(quoteDisplay.querySelectorAll('span'));
+            }
+            
+            // Update quote counter
+            function updateQuoteCounter() {
+                quoteCounter.textContent = `Quote ${currentQuoteIndex + 1} of ${currentQuotes.length}`;
+            }
+            
+            // Update timer
+            function updateTimer() {
+                timeLeft--;
+                timeElapsed++;
+                timerElement.textContent = `${timeLeft}s`;
+                
+                // Update progress bar
+                const totalTime = parseInt(testDurationSelect.value);
+                const progress = ((totalTime - timeLeft) / totalTime) * 100;
+                progressBar.style.width = `${progress}%`;
+                
+                if (timeLeft <= 0) {
+                    endTest();
+                }
+            }
+            
+            // Update WPM and accuracy
+            function updateStats() {
+                // Calculate WPM (assuming 5 characters per word)
+                const minutes = timeElapsed / 60;
+                wpm = minutes > 0 ? ((correctCharacters / 5) / minutes) : 0;
+                wpmElement.textContent = wpm.toFixed(1);
+                
+                // Calculate accuracy
+                accuracy = totalCharacters > 0 ? (correctCharacters / totalCharacters) * 100 : 100;
+                accuracyElement.textContent = `${accuracy.toFixed(1)}%`;
+            }
+            
+            // End the test
+            function endTest() {
+                clearInterval(timer);
+                isTestActive = false;
+                quoteInput.disabled = true;
+                startTestButton.disabled = false;
+                
+                // Calculate final WPM and accuracy
+                const minutes = timeElapsed / 60;
+                const finalWpm = minutes > 0 ? ((correctCharacters / 5) / minutes) : 0;
+                const finalAccuracy = totalCharacters > 0 ? (correctCharacters / totalCharacters) * 100 : 100;
+                
+                // Display final results
+                resultsContainer.innerHTML = `
+                    <div class="test-complete">
+                        <h2><i class="fas fa-flag-checkered"></i> Test Complete!</h2>
+                        <p>Your typing speed: <strong>${finalWpm.toFixed(1)} WPM</strong></p>
+                        <p>Your accuracy: <strong>${finalAccuracy.toFixed(1)}%</strong></p>
+                        <p>Time elapsed: <strong>${timeElapsed} seconds</strong></p>
+                        <p>Characters typed: <strong>${totalCharacters}</strong></p>
+                    </div>
+                `;
+                
+                // Add to leaderboard if score is good enough
+                if (finalWpm > 20) {
+                    addToLeaderboard(finalWpm, finalAccuracy);
+                }
+                
+                // Update leaderboard
+                updateLeaderboard();
+            }
+            
+            // Reset the test
+            function resetTest() {
+                clearInterval(timer);
+                isTestActive = false;
+                quoteInput.disabled = true;
+                startTestButton.disabled = false;
+                resetTestButton.disabled = true;
+                
+                // Reset UI
+                timerElement.textContent = `${testDurationSelect.value}s`;
+                wpmElement.textContent = '0.0';
+                accuracyElement.textContent = '100%';
+                quoteDisplay.textContent = 'Click Start Test to begin...';
+                quoteInput.value = '';
+                resultsContainer.innerHTML = '';
+                progressBar.style.width = '0%';
+                quoteCounter.textContent = `Quote 1 of ${quotesCountSelect.value}`;
+            }
+            
+            // Handle input
+            quoteInput.addEventListener('input', () => {
+                if (!isTestActive) return;
+                
+                const arrayValue = quoteInput.value.split('');
+                
+                // Reset current character class
+                charSpans.forEach(span => span.classList.remove('current'));
+                
+                correctCharacters = 0;
+                totalCharacters = arrayValue.length;
+                
+                charSpans.forEach((charSpan, index) => {
+                    const character = arrayValue[index];
+                    
+                    if (character == null) {
+                        charSpan.classList.remove('correct', 'incorrect');
+                    } else if (character === charSpan.innerText) {
+                        charSpan.classList.add('correct');
+                        charSpan.classList.remove('incorrect');
+                        correctCharacters++;
+                    } else {
+                        charSpan.classList.add('incorrect');
+                        charSpan.classList.remove('correct');
+                    }
+                    
+                    // Highlight current character
+                    if (index === arrayValue.length && index < charSpans.length) {
+                        charSpan.classList.add('current');
+                        
+                        // Scroll into view if needed
+                        if (index > 5) {
+                            charSpan.scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'nearest' });
+                        }
+                    }
+                });
+                
+                // Update stats
+                updateStats();
+                
+                // Check if quote is completed
+                if (totalCharacters === charSpans.length && correctCharacters === totalCharacters) {
+                    // Move to next quote if available
+                    if (currentQuoteIndex < currentQuotes.length - 1) {
+                        currentQuoteIndex++;
+                        displayQuote(currentQuotes[currentQuoteIndex]);
+                        quoteInput.value = '';
+                        updateQuoteCounter();
+                    } else {
+                        endTest();
+                    }
+                }
+            });
+            
+            // Leaderboard functions
+            function addToLeaderboard(wpm, accuracy) {
+                const leaderboard = getLeaderboard();
+                const username = prompt('Congratulations! You made it to the leaderboard. Enter your name:', 'Player');
+                
+                if (username) {
+                    leaderboard.push({
+                        name: username,
+                        wpm: wpm,
+                        accuracy: accuracy,
+                        date: new Date().toLocaleDateString()
+                    });
+                    
+                    // Sort by WPM descending
+                    leaderboard.sort((a, b) => b.wpm - a.wpm);
+                    
+                    // Keep only top 10
+                    if (leaderboard.length > 10) {
+                        leaderboard.pop();
+                    }
+                    
+                    localStorage.setItem('typingLeaderboard', JSON.stringify(leaderboard));
+                }
+            }
+            
+            function getLeaderboard() {
+                const leaderboardJSON = localStorage.getItem('typingLeaderboard');
+                return leaderboardJSON ? JSON.parse(leaderboardJSON) : [];
+            }
+            
+            function updateLeaderboard() {
+                const leaderboard = getLeaderboard();
+                
+                if (leaderboard.length === 0) {
+                    leaderboardContent.innerHTML = '<p>No scores yet. Complete a test to appear here!</p>';
+                    return;
+                }
+                
+                leaderboardContent.innerHTML = leaderboard.map((entry, index) => `
+                    <div class="leaderboard-item">
+                        <div class="leaderboard-rank">${index + 1}.</div>
+                        <div class="leaderboard-name">${entry.name}</div>
+                        <div class="leaderboard-score">${entry.wpm.toFixed(1)} WPM (${entry.accuracy.toFixed(1)}%)</div>
+                    </div>
+                `).join('');
+            }
+            
+            // Event listeners for buttons
+            startTestButton.addEventListener('click', initTest);
+            resetTestButton.addEventListener('click', resetTest);
+            
+            // Update timer display when duration changes
+            testDurationSelect.addEventListener('change', () => {
+                if (!isTestActive) {
+                    timerElement.textContent = `${testDurationSelect.value}s`;
+                }
+            });
+            
+            // Allow user to press Enter to start test
+            quoteInput.addEventListener('keydown', e => {
+                if (e.key === 'Enter' && !isTestActive) {
+                    initTest();
+                }
+            });
+            
+            // Initialize leaderboard
+            updateLeaderboard();
+            
+            // Focus input on mobile devices when container is tapped
+            quoteDisplay.addEventListener('click', () => {
+                if (isTestActive) {
+                    quoteInput.focus();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
